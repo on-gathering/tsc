@@ -21,6 +21,7 @@
 html,body{margin:0}
 [hidden]{display:none!important}
 html[lang="ja"] body *{font-weight:700!important}
+html[lang="ja"] body .panel .sub{font-weight:500!important}
 body{background:var(--frame);color:var(--ink);font-family:var(--font);font-weight:700;line-height:1.25;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -40,6 +41,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top{display:flex;gap:20px;margin-top:16px;font-size:18px}
 .top a{text-decoration:none;padding:2px 0;border-bottom:3px solid transparent}
 .top a[aria-current="page"]{border-bottom-color:var(--ink)}
+@media (max-width:600px){.top{gap:14px}}
 .langbtn{margin-left:auto;font-size:16px;border:2px solid var(--ink);padding:1px 10px;min-height:32px}
 .langbtn:hover{background:var(--ink);color:var(--panel)}
 .tape{--n:5px;display:inline-block;background:var(--c);padding:9px 24px 9px 16px;font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,100% 0,calc(100% - var(--n)) 10.7%,100% 21%,calc(100% - var(--n)) 35.5%,100% 50%,calc(100% - var(--n)) 60.5%,100% 70.9%,calc(100% - var(--n)) 85.3%,100% 100%,0 100%)}
@@ -54,7 +56,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <a href="#index" id="nav-index" data-t="nav_index">Index</a>
       <a href="#submit" id="nav-submit" data-t="nav_submit" hidden>Submit</a>
       <a href="#about" id="nav-about" data-t="nav_about">About</a>
-      <button type="button" id="lang" class="langbtn" aria-label="Language">にほんご</button>
+      <button type="button" id="lang" class="langbtn" aria-label="Language">JP</button>
     </nav>
   </header>
 
@@ -261,12 +263,12 @@ en:{a_title:"Measure the city.\nMake it open source.",
  pv_title:"Preview",pv_wide:"Wide",pv_close:"Close",ph_area:"Shinjuku",ph_obj:"Column",
  foot:"Records are added as they are measured. All values are in millimetres.",
  m_need:"Still needed: ",m_wide:"wide photo",m_close:"close photo",m_symbol:"symbol",m_value:"value",m_area:"area",m_check:"the photo check",m_human:"the human check",
- m_sending:"Sending…",m_thanks:"Thank you. It was sent and will be checked by hand before it appears.",m_decode:"This photo could not be read. Please choose a JPEG or PNG photo.",m_fail:"It could not be sent. Please check the connection and try again.",m_try:"It could not be sent. Please try again.",lang_btn:"にほんご"},
+ m_sending:"Sending…",m_thanks:"Thank you. It was sent and will be checked by hand before it appears.",m_decode:"This photo could not be read. Please choose a JPEG or PNG photo.",m_fail:"It could not be sent. Please check the connection and try again.",m_try:"It could not be sent. Please try again.",lang_btn:"JP"},
 ja:{a_title:"都市を測る、\nオープンソースにする。",
  a_1:"街にあるものの寸法を、メジャーやノギスで測り、その数値をマスキングテープに書いて貼ります。テープごと写真に撮り、アーカイブしていきます。",
  a_2:"都市を測ることは、「規格」を自分の身体で確かめ直して、都市に小さく介入することだと考えます。測った数値は、何かを取り付けたり、置いたり、組み合わせたりするための入口にもなります。そのため、このアーカイブを通して、都市にインストールできる可能性を増やしていきたいです。",
  a_3:"どの都市にいる方でも、誰でも匿名で投稿できます。",
- nav_about:"About",nav_index:"Index",nav_submit:"投稿",g_area:"エリア",g_object:"もの",g_shape:"かたち",g_symbol:"記号",
+ nav_about:"About",nav_index:"Index",nav_submit:"Submit",g_area:"エリア",g_object:"もの",g_shape:"かたち",g_symbol:"記号",
  records:"記録",all:"すべての記録",clear:"解除",empty:"これらのタグをすべて持つ記録はありません。",back:"← Index",
  k_symbol:"記号",k_value:"値",k_area:"エリア",k_object:"もの",k_shape:"かたち",k_tool:"測った道具",k_note:"メモ",
  cap_wide:"引きの写真。矢印はあとから描いたもので、元の写真も残しています。",cap_close:"寄りの写真。テープの数字が読めます。",
@@ -577,3 +579,4 @@ route();
 </script>
 </body>
 </html>
+
