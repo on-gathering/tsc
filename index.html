@@ -438,11 +438,10 @@ $("view-record").addEventListener("click",function(ev){
 });
 
 /* ---------- submit ---------- */
-var COLNAME_JA={"φ":"ピンク","W":"黄色","H":"緑","D":"オレンジ","t":"水色","C":"紫","G":"赤","↑":"青"};
 function buildSyms(){
   var cur=(document.querySelector('input[name="sym"]:checked')||{}).value||"",h="";
   SYM_ORDER.forEach(function(x){
-    var lab=LANG==="ja"?COLNAME_JA[x]+"テープ・"+x+" ("+gloss(x)+")":x+" ("+gloss(x)+")";
+    var lab=x+" ("+gloss(x)+")";
     h+='<label class="sym"><input type="radio" name="sym" value="'+x+'"'+(x===cur?" checked":"")+'><span><i class="sw" style="--c:'+SYMCOL[x]+'"></i>'+esc(lab)+'</span></label>';
   });
   $("syms").innerHTML=h;
