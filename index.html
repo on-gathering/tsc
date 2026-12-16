@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tsc-project index</title>
+<meta name="claude:search" content="A layout study for a website that archives measured dimensions of city objects. It has an index with nested Area, Object, Shape and Symbol filters and counts, a page for each record with an arrow drawn over a wide photo, and Grey frame, bold black Helvetica-style type and torn-edge tape labels whose color depends on the measurement symbol.">
+<style>
+/* layout idea: one grey panel, three views (index, record, submit) switched by the URL hash */
+:root{
+  --frame:#636363;
+  --panel:#dcdedd;
+  --ink:#000;
+  --mute:#4a4c4b;
+  --line:#b7bab9;
+  --field:#eceeed;
+  --font:"Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--frame);color:var(--ink);font-family:var(--font);font-weight:700;line-height:1.25;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main style="padding:16px">
+<style>
+.panel{background:var(--panel);max-width:1040px;margin:0 auto;padding:20px 20px 24px}
+.panel h1{margin:0;font-size:clamp(34px,8vw,52px);letter-spacing:-.03em;line-height:1.05}
+.panel h1 a{text-decoration:none}
+.panel .sub{margin:6px 0 0;font-size:15px;font-weight:500;color:var(--mute)}
+.top{display:flex;gap:20px;margin-top:16px;font-size:18px}
+.top a{text-decoration:none;padding:2px 0;border-bottom:3px solid transparent}
+.top a[aria-current="page"]{border-bottom-color:var(--ink)}
+.tape{--n:5px;display:inline-block;background:var(--c);padding:9px 24px 9px 16px;font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;clip-path:polygon(0 0,100% 0,calc(100% - var(--n)) 10.7%,100% 21%,calc(100% - var(--n)) 35.5%,100% 50%,calc(100% - var(--n)) 60.5%,100% 70.9%,calc(100% - var(--n)) 85.3%,100% 100%,0 100%)}
+.tag{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.06em;border:1px solid var(--mute);padding:0 5px;color:var(--mute);vertical-align:middle}
+.sw{display:inline-block;width:20px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--c);clip-path:polygon(0 0,100% 0,calc(100% - 2px) 22%,100% 40%,calc(100% - 2px) 60%,100% 80%,calc(100% - 2px) 100%,0 100%)}
+</style>
+<div class="panel">
+  <header>
+    <h1><a href="#index">tsc-project</a></h1>
+    <p class="sub">Taped Sizes in Cities</p>
+    <nav class="top" aria-label="Pages">
+      <a href="#index" id="nav-index">Index</a>
+      <a href="#submit" id="nav-submit" hidden>Submit</a>
+    </nav>
+  </header>
+
+  <style>
+  .cols{display:grid;gap:28px;margin-top:22px}
+  @media (min-width:860px){.cols{grid-template-columns:340px 1fr;gap:48px}}
+  #tree{min-width:0}
+  .grp{margin:0 0 4px}
+  .grp-head{display:block;width:100%;font-size:clamp(26px,6.4vw,34px);letter-spacing:-.02em;padding:4px 6px;margin-left:-6px}
+  .items{list-style:none;margin:2px 0 10px;padding:0}
+  .item{display:block;width:100%;font-size:clamp(20px,5vw,24px);letter-spacing:-.015em;padding:3px 6px;margin-left:-6px}
+  .item[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+  .item:disabled{color:#8b8e8d;cursor:default}
+  .gloss{margin-left:8px;font-size:14px;font-weight:500;letter-spacing:0}
+  .d1{padding-left:22px}
+  .d2{padding-left:40px}
+  #results{min-width:0}
+  .bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+  .bar h2{margin:0;font-size:20px;letter-spacing:-.01em}
+  .active{font-size:14px;font-weight:500;color:var(--mute);flex:1 1 200px}
+  .clear{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .recs{list-style:none;margin:0;padding:0}
+  .rec{border-bottom:1px solid var(--line)}
+  .recl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:12px 0;text-decoration:none}
+  .recl:hover .meta{text-decoration:underline}
+  .meta{font-size:15px;font-weight:500;color:var(--mute)}
+  .empty{padding:24px 0;font-weight:500;color:var(--mute)}
+  @media (max-width:420px){.recl{grid-template-columns:1fr}}
+  </style>
+  <div id="view-index" class="cols">
+    <nav id="tree" aria-label="Filters"></nav>
+    <section id="results" aria-live="polite"></section>
+  </div>
+
+  <style>
+  #view-record{margin-top:22px}
+  .crumb{margin:0 0 16px;font-size:16px}
+  .rec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .tape.big{--n:10px;font-size:clamp(44px,12vw,76px);padding:12px 36px 12px 24px}
+  .facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:24px 0 0;max-width:560px}
+  .facts dt{font-size:14px;font-weight:500;color:var(--mute);align-self:center}
+  .facts dd{margin:0;font-size:20px;letter-spacing:-.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:15px;border:2px solid var(--ink);padding:3px 10px}
+  .chip:hover{background:var(--ink);color:var(--panel)}
+  .photos{display:grid;gap:20px;margin-top:28px}
+  @media (min-width:700px){.photos{grid-template-columns:1fr 1fr}}
+  .photos figure{margin:0}
+  .photos svg,.photos img,.closeph{display:block;width:100%;height:auto;background:#c7c9c8}
+  .closeph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .photos figcaption{margin-top:8px;font-size:13px;font-weight:500;color:var(--mute);max-width:44ch}
+  .pn{display:flex;justify-content:space-between;gap:16px;margin-top:28px;padding-top:12px;border-top:2px solid var(--ink);font-size:16px}
+  </style>
+  <div id="view-record" hidden></div>
+
+  <style>
+  #view-submit{margin-top:22px}
+  .sub-cols{display:grid;gap:32px}
+  @media (min-width:860px){.sub-cols{grid-template-columns:minmax(0,1fr) 320px;gap:48px}}
+  .form{display:grid;gap:22px;max-width:580px}
+  .lab{display:block;font-size:16px;margin-bottom:6px}
+  .lab em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+  .hint{margin:5px 0 0;font-size:13px;font-weight:500;color:var(--mute)}
+  .in{width:100%;border:2px solid var(--ink);background:var(--field);padding:10px 12px;font-size:18px;font-weight:500;border-radius:0}
+  textarea.in{min-height:92px;resize:vertical}
+  .in[type="file"]{padding:8px;font-size:15px}
+  .syms{display:flex;flex-wrap:wrap;gap:8px}
+  .sym{position:relative}
+  .sym input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .sym span{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--ink);background:var(--field);font-size:20px}
+  .sym input:checked+span{background:var(--ink);color:var(--panel)}
+  .sym input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+  .check input{width:22px;height:22px;margin:1px 0 0;accent-color:#000;flex:none}
+  .send{background:var(--ink);color:var(--panel);font-size:20px;padding:14px 22px;justify-self:start}
+  .msg{margin:0;min-height:1.3em;font-weight:500;font-size:15px}
+  .how{border:2px solid var(--ink);padding:14px 16px;font-size:14px;font-weight:500;max-width:580px}
+  .how b{display:block;font-size:16px;margin-bottom:6px}
+  .how ul{margin:0;padding-left:18px}
+  .how li{margin:3px 0}
+  .pv{position:sticky;top:16px;align-self:start}
+  .pv h2{margin:0 0 10px;font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+  .pv .tape{margin:6px 0 10px}
+  .pv-meta{margin:0 0 12px;font-size:15px;font-weight:500;color:var(--mute);min-height:1.3em}
+  .pv-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pv-ph div{aspect-ratio:4/5;background:#c7c9c8;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:6px;font-size:12px;font-weight:500;color:var(--mute)}
+  </style>
+  <div id="view-submit" hidden>
+    <div class="sub-cols">
+      <div>
+        <form id="f" class="form" novalidate>
+          <div>
+            <label class="lab" for="p-wide">Wide photo<em>shows the whole object</em></label>
+            <input class="in" id="p-wide" type="file" accept="image/*">
+          </div>
+          <div>
+            <label class="lab" for="p-close">Close photo<em>the tape and its number</em></label>
+            <input class="in" id="p-close" type="file" accept="image/*">
+          </div>
+          <fieldset style="border:0;margin:0;padding:0;min-width:0">
+            <legend class="lab" style="padding:0">Symbol</legend>
+            <div class="syms" id="syms"></div>
+          </fieldset>
+          <div>
+            <label class="lab" for="val">Value<em>mm, as read</em></label>
+            <input class="in" id="val" type="text" inputmode="decimal" autocomplete="off" placeholder="920">
+          </div>
+          <div>
+            <label class="lab" for="area">Area<em>ward or station only</em></label>
+            <input class="in" id="area" type="text" autocomplete="off" placeholder="Shinjuku">
+            <p class="hint">Please do not write a street address or a house number.</p>
+          </div>
+          <div>
+            <label class="lab" for="obj">Object</label>
+            <input class="in" id="obj" type="text" list="objs" autocomplete="off" placeholder="Column">
+            <datalist id="objs"><option value="Column"><option value="Pole"><option value="Crosswalk"><option value="Bollard"><option value="Bench"><option value="Sign"><option value="Plate"></datalist>
+          </div>
+          <div>
+            <label class="lab" for="shape">Shape</label>
+            <select class="in" id="shape"><option value="">Choose</option><option>Cylinder</option><option>Square column</option><option>Flat</option><option>Bar</option><option>Other</option></select>
+          </div>
+          <div>
+            <label class="lab" for="tool">Measured with</label>
+            <select class="in" id="tool"><option value="">Choose</option><option>Tape measure</option><option>Fiberglass tape</option><option>Caliper</option><option>Visual (目)</option></select>
+          </div>
+          <div>
+            <label class="lab" for="note">Note<em>optional</em></label>
+            <textarea class="in" id="note"></textarea>
+          </div>
+          <label class="check" for="ok"><input type="checkbox" id="ok"><span>No faces, number plates or house numbers are visible in my photos.</span></label>
+          <button class="send" type="submit">Send anonymously</button>
+          <p class="msg" id="msg" role="status"></p>
+        </form>
+        <div class="how" style="margin-top:22px">
+          <b>How the real form will work</b>
+          <ul>
+            <li>No name, no email and no account.</li>
+            <li>Location data inside photos is removed before anything is published.</li>
+            <li>Every record is checked by hand before it appears in the index.</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="pv" aria-label="Preview">
+        <h2>Preview</h2>
+        <span class="tape" id="pv-tape" style="--c:#cfd1d0">?</span>
+        <p class="pv-meta" id="pv-meta"></p>
+        <div class="pv-ph"><div id="pv-wide">Wide</div><div id="pv-close">Close</div></div>
+      </aside>
+    </div>
+  </div>
+
+  <style>.foot{margin:28px 0 0;font-size:13px;font-weight:500;color:var(--mute);max-width:60ch}</style>
+  <p class="foot">Records are added as they are measured. All values are in millimetres.</p>
+</div>
+</main>
+<script>
+(function(){
+var ENTRIES=[
+ {area:"Tokyo/Shinjuku",object:"Column",shape:"Square column",symbols:["W"],text:"W920",tool:"Tape measure",note:"Concrete column. Width taken across the wide face.",wide:"shjk001-wide.jpg",close:"shjk001-close.jpg",sample:false}
+];
+var SUBMIT_OPEN=false;
+var GROUPS=[["area","Area"],["object","Object"],["shape","Shape"],["symbol","Symbol"]];
+var SYM_ORDER=["φ","W","H","D","t","C","G","↑"];
+var SYMCOL={"φ":"#ff5aa8","W":"#f5f23a","H":"#4ee38a","D":"#ff9a3a","t":"#52d3ff","C":"#b98cff","G":"#ff5a4a","↑":"#6f8bff"};
+var GLOSS={"φ":"Diameter","W":"Width","H":"Height","D":"Depth","t":"Thickness","C":"Circumference","G":"Gap","↑":"Position from ground"};
+var sel={area:new Set(),object:new Set(),shape:new Set(),symbol:new Set()};
+var open={area:true,object:false,shape:false,symbol:false};
+var $=function(id){return document.getElementById(id);};
+
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function leaf(v){var p=v.split("/");return p[p.length-1];}
+function vals(e,k){
+  if(k==="area"){var p=e.area.split("/");return p.map(function(_,i){return p.slice(0,i+1).join("/");});}
+  if(k==="symbol")return e.symbols;
+  return [e[k]];
+}
+function ok(e,except){
+  return GROUPS.every(function(g){
+    var k=g[0];
+    if(k===except||sel[k].size===0)return true;
+    return vals(e,k).some(function(v){return sel[k].has(v);});
+  });
+}
+function countFor(k,v){return ENTRIES.filter(function(e){return ok(e,k)&&vals(e,k).indexOf(v)>-1;}).length;}
+function totalFor(k){return ENTRIES.filter(function(e){return ok(e,k);}).length;}
+function options(k){
+  var s={};
+  ENTRIES.forEach(function(e){vals(e,k).forEach(function(v){s[v]=1;});});
+  var a=Object.keys(s);
+  if(k==="symbol")a.sort(function(x,y){return SYM_ORDER.indexOf(x)-SYM_ORDER.indexOf(y);});
+  else a.sort();
+  return a;
+}
+function itemLabel(k,v,n){
+  var t="-"+esc(leaf(v))+"("+n+")";
+  if(k==="symbol")return '<span class="sw" style="--c:'+SYMCOL[v]+'"></span>'+t+'<span class="gloss">'+GLOSS[v]+'</span>';
+  return t;
+}
+
+/* ---------- index ---------- */
+function renderTree(){
+  var h="";
+  GROUPS.forEach(function(g){
+    var k=g[0],label=g[1];
+    h+='<div class="grp"><button class="grp-head" type="button" data-toggle="'+k+'" aria-expanded="'+open[k]+'" aria-controls="items-'+k+'">-'+label+'('+totalFor(k)+')</button>';
+    if(open[k]){
+      h+='<ul class="items" id="items-'+k+'">';
+      options(k).forEach(function(v){
+        var n=countFor(k,v),on=sel[k].has(v);
+        var depth=k==="area"?v.split("/").length-1:0;
+        h+='<li><button type="button" class="item'+(depth?" d"+depth:"")+'" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'"'+((n===0&&!on)?" disabled":"")+'>'+itemLabel(k,v,n)+'</button></li>';
+      });
+      h+='</ul>';
+    }
+    h+='</div>';
+  });
+  $("tree").innerHTML=h;
+}
+function renderResults(){
+  var list=ENTRIES.filter(function(e){return ok(e,null);});
+  var chips=[];
+  GROUPS.forEach(function(g){sel[g[0]].forEach(function(v){chips.push(leaf(v));});});
+  var h='<div class="bar"><h2>Records ('+list.length+')</h2><span class="active">'+(chips.length?esc(chips.join(" + ")):"All records")+'</span>';
+  if(chips.length)h+='<button type="button" class="clear" id="clear">Clear</button>';
+  h+='</div>';
+  if(!list.length){h+='<p class="empty">No record has all of these tags.</p>';}
+  else{
+    h+='<ul class="recs">';
+    list.forEach(function(e){
+      var a=e.area.split("/");
+      h+='<li class="rec"><a class="recl" href="#record-'+(ENTRIES.indexOf(e)+1)+'"><span class="tape" style="--c:'+SYMCOL[e.symbols[0]]+'">'+esc(e.text)+'</span><span class="meta">'+esc(a[a.length-1])+' · '+esc(e.object)+' · '+esc(e.shape)+(e.sample?'<span class="tag">SAMPLE</span>':'')+'</span></a></li>';
+    });
+    h+='</ul>';
+  }
+  $("results").innerHTML=h;
+}
+function renderIndex(){
+  var f=document.activeElement,key=null;
+  if(f&&f.dataset&&$("tree").contains(f)){key=f.dataset.toggle?'[data-toggle="'+f.dataset.toggle+'"]':'[data-k="'+f.dataset.k+'"][data-v="'+f.dataset.v+'"]';}
+  renderTree();renderResults();
+  if(key){var n=document.querySelector("#tree "+key);if(n&&!n.disabled)n.focus();}
+}
+$("tree").addEventListener("click",function(ev){
+  var b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.toggle){open[b.dataset.toggle]=!open[b.dataset.toggle];}
+  else if(b.dataset.k){
+    var s=sel[b.dataset.k],v=b.dataset.v;
+    if(s.has(v))s.delete(v);else s.add(v);
+  }
+  renderIndex();
+});
+$("results").addEventListener("click",function(ev){
+  if(ev.target.id==="clear"){GROUPS.forEach(function(g){sel[g[0]].clear();});renderIndex();}
+});
+
+/* ---------- record ---------- */
+function geom(shape){
+  if(shape==="Cylinder")return{x1:165,x2:235,y1:40,y2:440};
+  if(shape==="Square column")return{x1:120,x2:280,y1:40,y2:440};
+  if(shape==="Flat")return{x1:60,x2:340,y1:150,y2:330};
+  if(shape==="Bar")return{x1:40,x2:360,y1:270,y2:310};
+  return{x1:130,x2:270,y1:150,y2:330};
+}
+function wideSvg(e){
+  var g=geom(e.shape),s=e.symbols[0],col=SYMCOL[s],vert=(s==="H"||s==="↑");
+  var ay=Math.round(g.y1+(g.y2-g.y1)*0.55),a="",lx,ly;
+  if(!vert){
+    a='<line x1="'+g.x1+'" y1="'+ay+'" x2="'+g.x2+'" y2="'+ay+'" stroke="#000" stroke-width="3"/>'
+     +'<line x1="'+g.x1+'" y1="'+(ay-16)+'" x2="'+g.x1+'" y2="'+(ay+16)+'" stroke="#000" stroke-width="3"/>'
+     +'<line x1="'+g.x2+'" y1="'+(ay-16)+'" x2="'+g.x2+'" y2="'+(ay+16)+'" stroke="#000" stroke-width="3"/>'
+     +'<polygon points="'+g.x1+','+ay+' '+(g.x1+12)+','+(ay-7)+' '+(g.x1+12)+','+(ay+7)+'" fill="#000"/>'
+     +'<polygon points="'+g.x2+','+ay+' '+(g.x2-12)+','+(ay-7)+' '+(g.x2-12)+','+(ay+7)+'" fill="#000"/>';
+    lx=(g.x1+g.x2)/2;ly=ay-34;
+  }else{
+    var ax=Math.min(g.x2+34,380),top=(s==="H")?g.y1:ay,bot=g.y2;
+    a='<line x1="'+ax+'" y1="'+top+'" x2="'+ax+'" y2="'+bot+'" stroke="#000" stroke-width="3"/>'
+     +'<line x1="'+(ax-16)+'" y1="'+top+'" x2="'+(ax+16)+'" y2="'+top+'" stroke="#000" stroke-width="3"/>'
+     +'<line x1="'+(ax-16)+'" y1="'+bot+'" x2="'+(ax+16)+'" y2="'+bot+'" stroke="#000" stroke-width="3"/>';
+    lx=ax-50;ly=(top+bot)/2;
+  }
+  var w=Math.max(96,e.text.length*17+30),rx=Math.max(4,Math.min(lx-w/2,396-w));
+  return '<svg viewBox="0 0 400 500" role="img" aria-label="Placeholder wide photo with a measuring arrow">'
+   +'<rect width="400" height="500" fill="#c7c9c8"/><rect y="440" width="400" height="60" fill="#b3b6b5"/>'
+   +'<rect x="'+g.x1+'" y="'+g.y1+'" width="'+(g.x2-g.x1)+'" height="'+(g.y2-g.y1)+'" fill="#9a9d9c"/>'
+   +a
+   +'<rect x="'+rx+'" y="'+(ly-19)+'" width="'+w+'" height="38" fill="'+col+'"/>'
+   +'<text x="'+(rx+w/2)+'" y="'+(ly+8)+'" text-anchor="middle" font-size="22" font-weight="700" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">'+esc(e.text)+'</text>'
+   +'<text x="10" y="490" font-size="12" font-weight="500" fill="#4a4c4b" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">Placeholder photo</text></svg>';
+}
+function renderRecord(i){
+  var e=ENTRIES[i],a=e.area.split("/"),s=e.symbols[0],v=e.text.slice(1);
+  var chips=[["area",e.area],["object",e.object],["shape",e.shape]];
+  e.symbols.forEach(function(x){chips.push(["symbol",x]);});
+  var h='<p class="crumb"><a href="#index">← Index</a></p>'
+   +'<div class="rec-head"><span class="tape big" style="--c:'+SYMCOL[s]+'">'+esc(e.text)+'</span>'+(e.sample?'<span class="tag">SAMPLE</span>':'')+'</div>'
+   +'<dl class="facts"><dt>Symbol</dt><dd>'+esc(s)+' · '+GLOSS[s]+'</dd><dt>Value</dt><dd>'+esc(v)+' mm</dd><dt>Area</dt><dd>'+esc(a.join(" / "))+'</dd><dt>Object</dt><dd>'+esc(e.object)+'</dd><dt>Shape</dt><dd>'+esc(e.shape)+'</dd><dt>Measured with</dt><dd>'+esc(e.tool)+'</dd><dt>Note</dt><dd style="font-size:17px;font-weight:500">'+esc(e.note)+'</dd></dl>'
+   +'<div class="chips">'+chips.map(function(c){return '<button type="button" class="chip" data-gk="'+c[0]+'" data-gv="'+esc(c[1])+'">'+esc(leaf(c[1]))+'</button>';}).join("")+'</div>'
+   +'<div class="photos"><figure>'+(e.wide?'<img src="'+e.wide+'" alt="Wide photo of the column with a yellow arrow across its width">':wideSvg(e))+'<figcaption>Wide photo. The arrow is drawn afterwards, and the original photo is kept.</figcaption></figure>'
+   +'<figure>'+(e.close?'<img src="'+e.close+'" alt="Close photo of the yellow tape reading W920">':'<div class="closeph"><span class="tape big" style="--c:'+SYMCOL[s]+';font-size:clamp(40px,9vw,60px)">'+esc(e.text)+'</span></div>')+'<figcaption>Close photo. The number on the tape can be read.</figcaption></figure></div>'
+   +'<nav class="pn" aria-label="Records">'+(i>0?'<a href="#record-'+i+'">← '+esc(ENTRIES[i-1].text)+'</a>':'<span></span>')+(i<ENTRIES.length-1?'<a href="#record-'+(i+2)+'">'+esc(ENTRIES[i+1].text)+' →</a>':'<span></span>')+'</nav>';
+  $("view-record").innerHTML=h;
+}
+$("view-record").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-gk]");if(!b)return;
+  GROUPS.forEach(function(g){sel[g[0]].clear();});
+  sel[b.dataset.gk].add(b.dataset.gv);
+  open[b.dataset.gk]=true;
+  location.hash="#index";
+});
+
+/* ---------- submit ---------- */
+(function(){
+  var h="";
+  SYM_ORDER.forEach(function(s,i){
+    h+='<label class="sym"><input type="radio" name="sym" value="'+s+'"'+'><span><i class="sw" style="--c:'+SYMCOL[s]+'"></i>'+esc(s)+'</span></label>';
+  });
+  $("syms").innerHTML=h;
+})();
+var urls={wide:null,close:null};
+function pvUpdate(){
+  var sym=(document.querySelector('input[name="sym"]:checked')||{}).value||"";
+  var val=$("val").value.trim();
+  $("pv-tape").textContent=(sym||"?")+val;
+  $("pv-tape").style.setProperty("--c",sym?SYMCOL[sym]:"#cfd1d0");
+  var parts=[$("area").value.trim(),$("obj").value.trim(),$("shape").value].filter(Boolean);
+  $("pv-meta").textContent=parts.join(" · ");
+}
+function pvPhoto(inputId,boxId,key,label){
+  var f=$(inputId).files&&$(inputId).files[0],box=$(boxId);
+  if(urls[key]){URL.revokeObjectURL(urls[key]);urls[key]=null;}
+  if(f){urls[key]=URL.createObjectURL(f);box.style.backgroundImage="url("+urls[key]+")";box.textContent="";}
+  else{box.style.backgroundImage="none";box.textContent=label;}
+}
+$("f").addEventListener("input",pvUpdate);
+$("f").addEventListener("change",function(ev){
+  pvUpdate();
+  if(ev.target.id==="p-wide")pvPhoto("p-wide","pv-wide","wide","Wide");
+  if(ev.target.id==="p-close")pvPhoto("p-close","pv-close","close","Close");
+});
+$("f").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var miss=[];
+  if(!($("p-wide").files&&$("p-wide").files[0]))miss.push("wide photo");
+  if(!($("p-close").files&&$("p-close").files[0]))miss.push("close photo");
+  if(!document.querySelector('input[name="sym"]:checked'))miss.push("symbol");
+  if(!$("val").value.trim())miss.push("value");
+  if(!$("area").value.trim())miss.push("area");
+  if(!$("ok").checked)miss.push("the photo check");
+  $("msg").textContent=miss.length?"Still needed: "+miss.join(", ")+".":"This is a layout study, so nothing was sent.";
+});
+
+/* ---------- routing ---------- */
+function route(){
+  var hash=(location.hash||"").replace("#",""),m=/^record-(\d+)$/.exec(hash),view="index";
+  if(hash==="submit"&&SUBMIT_OPEN)view="submit";
+  else if(m&&ENTRIES[+m[1]-1]){view="record";renderRecord(+m[1]-1);}
+  $("view-index").hidden=view!=="index";
+  $("view-record").hidden=view!=="record";
+  $("view-submit").hidden=view!=="submit";
+  if(view==="index")renderIndex();
+  $("nav-index").setAttribute("aria-current",view!=="submit"?"page":"false");
+  $("nav-submit").setAttribute("aria-current",view==="submit"?"page":"false");
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+pvUpdate();
+route();
+})();
+</script>
+</body>
+</html>
