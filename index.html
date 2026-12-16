@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <nav class="top" aria-label="Pages">
       <a href="#index" id="nav-index" data-t="nav_index">Index</a>
       <a href="#submit" id="nav-submit" data-t="nav_submit" hidden>Submit</a>
-      <button type="button" id="lang" class="langbtn" aria-label="Language">日本語</button>
+      <button type="button" id="lang" class="langbtn" aria-label="Language">にほんご</button>
     </nav>
   </header>
 
@@ -228,7 +228,7 @@ function tsRender(){if(tsReady&&!tsDone&&!document.getElementById("view-submit")
 function loadTurnstile(){var t=document.createElement("script");t.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tscTs";t.async=true;t.defer=true;document.head.appendChild(t);}
 
 var LANG="en";
-try{var sv=localStorage.getItem("tsc-lang");if(sv==="ja"||sv==="en")LANG=sv;else if(/^ja/i.test(navigator.language||""))LANG="ja";}catch(_){if(/^ja/i.test(navigator.language||""))LANG="ja";}
+try{var sv=localStorage.getItem("tsc-lang");if(sv==="ja"||sv==="en")LANG=sv;}catch(_){}
 var T={
 en:{nav_index:"Index",nav_submit:"Submit",g_area:"Area",g_object:"Object",g_shape:"Shape",g_symbol:"Symbol",
  records:"Records",all:"All records",clear:"Clear",empty:"No record has all of these tags.",back:"← Index",
@@ -242,7 +242,7 @@ en:{nav_index:"Index",nav_submit:"Submit",g_area:"Area",g_object:"Object",g_shap
  pv_title:"Preview",pv_wide:"Wide",pv_close:"Close",ph_area:"Shinjuku",ph_obj:"Column",
  foot:"Records are added as they are measured. All values are in millimetres.",
  m_need:"Still needed: ",m_wide:"wide photo",m_close:"close photo",m_symbol:"symbol",m_value:"value",m_area:"area",m_check:"the photo check",m_human:"the human check",
- m_sending:"Sending…",m_thanks:"Thank you. It was sent and will be checked by hand before it appears.",m_decode:"This photo could not be read. Please choose a JPEG or PNG photo.",m_fail:"It could not be sent. Please check the connection and try again.",m_try:"It could not be sent. Please try again.",lang_btn:"日本語"},
+ m_sending:"Sending…",m_thanks:"Thank you. It was sent and will be checked by hand before it appears.",m_decode:"This photo could not be read. Please choose a JPEG or PNG photo.",m_fail:"It could not be sent. Please check the connection and try again.",m_try:"It could not be sent. Please try again.",lang_btn:"にほんご"},
 ja:{nav_index:"Index",nav_submit:"投稿",g_area:"エリア",g_object:"もの",g_shape:"かたち",g_symbol:"記号",
  records:"記録",all:"すべての記録",clear:"解除",empty:"これらのタグをすべて持つ記録はありません。",back:"← Index",
  k_symbol:"記号",k_value:"値",k_area:"エリア",k_object:"もの",k_shape:"かたち",k_tool:"測った道具",k_note:"メモ",
