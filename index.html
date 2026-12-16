@@ -20,6 +20,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 [hidden]{display:none!important}
+html[lang="ja"] body *{font-weight:700!important}
 body{background:var(--frame);color:var(--ink);font-family:var(--font);font-weight:700;line-height:1.25;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -52,6 +53,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <nav class="top" aria-label="Pages">
       <a href="#index" id="nav-index" data-t="nav_index">Index</a>
       <a href="#submit" id="nav-submit" data-t="nav_submit" hidden>Submit</a>
+      <a href="#about" id="nav-about" data-t="nav_about">About</a>
       <button type="button" id="lang" class="langbtn" aria-label="Language">にほんご</button>
     </nav>
   </header>
@@ -208,6 +210,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
   </div>
 
+  <style>
+  #view-about{margin-top:22px;max-width:640px}
+  #view-about h2{white-space:pre-line;margin:0 0 18px;font-size:clamp(24px,5.6vw,32px);letter-spacing:-.02em;line-height:1.15;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+  #view-about p{margin:0 0 16px;font-size:18px;font-weight:500;line-height:1.7}
+  </style>
+  <div id="view-about" hidden>
+    <h2 data-t="a_title">Measure the city.
+Make it open source.</h2>
+    <p data-t="a_1"></p>
+    <p data-t="a_2"></p>
+    <p data-t="a_3"></p>
+  </div>
+
   <style>.foot{margin:28px 0 0;font-size:13px;font-weight:500;color:var(--mute);max-width:60ch}</style>
   <p class="foot" data-t="foot">Records are added as they are measured. All values are in millimetres.</p>
 </div>
@@ -230,7 +245,11 @@ function loadTurnstile(){var t=document.createElement("script");t.src="https://c
 var LANG="en";
 try{var sv=localStorage.getItem("tsc-lang");if(sv==="ja"||sv==="en")LANG=sv;}catch(_){}
 var T={
-en:{nav_index:"Index",nav_submit:"Submit",g_area:"Area",g_object:"Object",g_shape:"Shape",g_symbol:"Symbol",
+en:{a_title:"Measure the city.\nMake it open source.",
+ a_1:"We measure things in the city with tape measures and calipers, write the numbers on masking tape, and stick it on the object. We photograph the tape together with the object, and keep the photos as an archive.",
+ a_2:"To measure the city is to check its “standards” again with our own bodies, and to intervene in the city in a small way. A measurement is also a starting point for attaching, placing, or fitting something to what is already there. We hope this archive widens what can be installed in cities.",
+ a_3:"Anyone, in any city, can submit anonymously.",
+ nav_about:"About",nav_index:"Index",nav_submit:"Submit",g_area:"Area",g_object:"Object",g_shape:"Shape",g_symbol:"Symbol",
  records:"Records",all:"All records",clear:"Clear",empty:"No record has all of these tags.",back:"← Index",
  k_symbol:"Symbol",k_value:"Value",k_area:"Area",k_object:"Object",k_shape:"Shape",k_tool:"Measured with",k_note:"Note",
  cap_wide:"Wide photo. The arrow is drawn afterwards, and the original photo is kept.",cap_close:"Close photo. The number on the tape can be read.",
@@ -243,17 +262,21 @@ en:{nav_index:"Index",nav_submit:"Submit",g_area:"Area",g_object:"Object",g_shap
  foot:"Records are added as they are measured. All values are in millimetres.",
  m_need:"Still needed: ",m_wide:"wide photo",m_close:"close photo",m_symbol:"symbol",m_value:"value",m_area:"area",m_check:"the photo check",m_human:"the human check",
  m_sending:"Sending…",m_thanks:"Thank you. It was sent and will be checked by hand before it appears.",m_decode:"This photo could not be read. Please choose a JPEG or PNG photo.",m_fail:"It could not be sent. Please check the connection and try again.",m_try:"It could not be sent. Please try again.",lang_btn:"にほんご"},
-ja:{nav_index:"Index",nav_submit:"投稿",g_area:"エリア",g_object:"もの",g_shape:"かたち",g_symbol:"記号",
+ja:{a_title:"都市を測る、\nオープンソースにする。",
+ a_1:"街にあるものの寸法を、メジャーやノギスで測り、その数値をマスキングテープに書いて貼ります。テープごと写真に撮り、アーカイブしていきます。",
+ a_2:"都市を測ることは、「規格」を自分の身体で確かめ直して、都市に小さく介入することだと考えます。測った数値は、何かを取り付けたり、置いたり、組み合わせたりするための入口にもなります。そのため、このアーカイブを通して、都市にインストールできる可能性を増やしていきたいです。",
+ a_3:"どの都市にいる方でも、誰でも匿名で投稿できます。",
+ nav_about:"About",nav_index:"Index",nav_submit:"投稿",g_area:"エリア",g_object:"もの",g_shape:"かたち",g_symbol:"記号",
  records:"記録",all:"すべての記録",clear:"解除",empty:"これらのタグをすべて持つ記録はありません。",back:"← Index",
- k_symbol:"記号",k_value:"値",k_area:"エリア",k_object:"もの",k_shape:"かたち",k_tool:"道具",k_note:"メモ",
- cap_wide:"引きの写真。矢印はあとから付け加えたものです。",cap_close:"寄りの写真。テープに計測時の数字が書かれています。",
+ k_symbol:"記号",k_value:"値",k_area:"エリア",k_object:"もの",k_shape:"かたち",k_tool:"測った道具",k_note:"メモ",
+ cap_wide:"引きの写真。矢印はあとから描いたもので、元の写真も残しています。",cap_close:"寄りの写真。テープの数字が読めます。",
  alt_wide:"測ったものの引きの写真。幅に矢印が描かれている",alt_close:"数字が書かれたテープの寄りの写真",
  f_wide:"引きの写真",f_wide_h:"ものの全体が写るように",f_close:"寄りの写真",f_close_h:"テープと数字が見えるように",f_symbol:"記号",f_value:"値",f_value_h:"mm、テープに書いた数字",
  f_area:"エリア",f_area_h:"区または駅",f_area_hint:"区か駅の名前だけを書いてください。番地や住所は書かないでください。",f_object:"もの",f_shape:"かたち",f_tool:"測った道具",f_note:"メモ",f_note_h:"任意",
  f_check:"写真に、顔・車のナンバー・住所や表札は写っていません。",f_send:"匿名で送る",choose:"選んでください",
  h_title:"この投稿について",h_1:"名前、メール、アカウントは必要ありません。",h_2:"写真の位置情報は、送信前にブラウザで消し、公開前にもう一度消します。",h_3:"IPアドレスは保存しません。",h_4:"すべての記録は手作業で確認してから載せるため、数日かかることがあります。",h_5:"顔・車のナンバー・住所が分かるものは、ぼかすか、載せません。",
  pv_title:"プレビュー",pv_wide:"引き",pv_close:"寄り",ph_area:"新宿",ph_obj:"柱",
- foot:"記録は随時追加されます。数値はすべてミリメートルです。",
+ foot:"記録は、測るたびに追加されます。数値はすべてミリメートルです。",
  m_need:"未入力：",m_wide:"引きの写真",m_close:"寄りの写真",m_symbol:"記号",m_value:"値",m_area:"エリア",m_check:"写真の確認",m_human:"人かどうかの確認",
  m_sending:"送信中…",m_thanks:"ありがとうございます。送信できました。確認のうえ、公開されます。",m_decode:"この写真を読み込めませんでした。JPEGかPNGの写真を選んでください。",m_fail:"送信できませんでした。通信を確認して、もう一度試してください。",m_try:"送信できませんでした。もう一度試してください。",lang_btn:"EN"}
 };
@@ -525,12 +548,15 @@ $("f").addEventListener("submit",function(ev){
 function route(keep){
   var hash=(location.hash||"").replace("#",""),m=/^record-(\d+)$/.exec(hash),view="index";
   if(hash==="submit"&&SUBMIT_OPEN)view="submit";
+  else if(hash==="about")view="about";
   else if(m&&ENTRIES[+m[1]-1]){view="record";renderRecord(+m[1]-1);}
   $("view-index").hidden=view!=="index";
   $("view-record").hidden=view!=="record";
   $("view-submit").hidden=view!=="submit";
+  $("view-about").hidden=view!=="about";
   if(view==="index")renderIndex();
-  $("nav-index").setAttribute("aria-current",view!=="submit"?"page":"false");
+  $("nav-index").setAttribute("aria-current",(view==="index"||view==="record")?"page":"false");
+  $("nav-about").setAttribute("aria-current",view==="about"?"page":"false");
   $("nav-submit").setAttribute("aria-current",view==="submit"?"page":"false");
   if(view==="submit")tsRender();
   if(!keep)window.scrollTo(0,0);
