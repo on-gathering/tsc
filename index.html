@@ -120,10 +120,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .in{width:100%;border:2px solid var(--ink);background:var(--field);padding:10px 12px;font-size:18px;font-weight:500;border-radius:0}
   textarea.in{min-height:92px;resize:vertical}
   .in[type="file"]{padding:8px;font-size:15px}
-  .syms{display:flex;flex-wrap:wrap;gap:8px}
+  .syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
   .sym{position:relative}
   .sym input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-  .sym span{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--ink);background:var(--field);font-size:20px}
+  .sym span{display:flex;align-items:center;min-height:48px;padding:6px 14px;border:2px solid var(--ink);background:var(--field);font-size:18px}
   .sym input:checked+span{background:var(--ink);color:var(--panel)}
   .sym input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
   .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
@@ -284,6 +284,7 @@ function applyStatic(){
   document.getElementById("lang").textContent=t("lang_btn");
   document.getElementById("lang").setAttribute("lang",LANG==="ja"?"en":"ja");
   buildChoices();
+  buildSyms();
 }
 var GROUPS=[["area","Area"],["object","Object"],["shape","Shape"],["symbol","Symbol"]];
 var SYM_ORDER=["φ","W","H","D","t","C","G","↑"];
@@ -437,13 +438,15 @@ $("view-record").addEventListener("click",function(ev){
 });
 
 /* ---------- submit ---------- */
-(function(){
-  var h="";
-  SYM_ORDER.forEach(function(s,i){
-    h+='<label class="sym"><input type="radio" name="sym" value="'+s+'"'+'><span><i class="sw" style="--c:'+SYMCOL[s]+'"></i>'+esc(s)+'</span></label>';
+var COLNAME_JA={"φ":"ピンク","W":"黄色","H":"緑","D":"オレンジ","t":"水色","C":"紫","G":"赤","↑":"青"};
+function buildSyms(){
+  var cur=(document.querySelector('input[name="sym"]:checked')||{}).value||"",h="";
+  SYM_ORDER.forEach(function(x){
+    var lab=LANG==="ja"?COLNAME_JA[x]+"テープ・"+x+" ("+gloss(x)+")":x+" ("+gloss(x)+")";
+    h+='<label class="sym"><input type="radio" name="sym" value="'+x+'"'+(x===cur?" checked":"")+'><span><i class="sw" style="--c:'+SYMCOL[x]+'"></i>'+esc(lab)+'</span></label>';
   });
   $("syms").innerHTML=h;
-})();
+}
 var urls={wide:null,close:null};
 function pvUpdate(){
   var sym=(document.querySelector('input[name="sym"]:checked')||{}).value||"";
